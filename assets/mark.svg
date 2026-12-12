@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="prism" x2="1" y2="1"><stop stop-color="#70fffa"/><stop offset=".5" stop-color="#f7f6ff"/><stop offset="1" stop-color="#fc71fe"/></linearGradient></defs>
+<rect width="64" height="64" rx="16" fill="#080719"/>
+<path fill="url(#prism)" fill-rule="evenodd" d="M2 32Q32 -7 62 32Q32 71 2 32M10 32Q32 5 54 32Q32 59 10 32M32 16C34 29 36 30 47 32C36 34 34 36 32 48C30 36 28 34 17 32C28 30 30 29 32 16"/>
+</svg>

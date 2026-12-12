@@ -38,3 +38,18 @@ test('timing windows, recovery, and misses', () => {
   assert.equal(r.combo, 0);
   assert.equal(r.maxCombo, 8);
 });
+
+test('window edges, taps in rapid passages and score reset', () => {
+  const r = new Round();
+  const { window, perfect } = r.scene;
+  assert.equal(r.tap(notes[0].at - perfect + .001).type, 'perfect');
+  assert.equal(r.tap(notes[1].at + window - .001).type, 'good');
+  assert.equal(r.tap(notes[2].at + window + .001).type, 'miss');
+  assert.equal(r.tap(notes[3].at).bonus, 1000);
+  for (let i = 4; i < notes.length; i++) {
+    assert.equal(r.tap(notes[i].at + (i % 2 ? .14 : -.14)).type, 'good');
+  }
+  assert.equal(r.end, 'clear');
+  assert.equal(r.life, MAX_LIFE);
+  assert.equal(new Round().score, 0);
+});
